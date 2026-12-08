@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "txn-sentinel"
+version = "0.1.0"
+description = "Streaming anomaly detection for transactions and integrity checks for accounting ledgers."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Risha Alam" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["anomaly-detection", "fraud-detection", "benfords-law", "accounting", "internal-controls"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.scripts]
+streamguard = "txnsentinel.streamguard:main"
+ledgercheck = "txnsentinel.ledgercheck:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
